@@ -3,3 +3,7 @@ Project from "Learn AI by building projects with Python, LLMs, Streamlit, prompt
 
 Run:
 python3 -m streamlit run app.py
+
+Ask a question through AI chat:
+
+<img width="2890" height="1536" alt="image" src="https://github.com/user-attachments/assets/41593406-6f15-4935-be3a-2751878fe6b6" />
