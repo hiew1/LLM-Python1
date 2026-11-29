@@ -129,3 +129,42 @@ def check_ollama_connection() -> str:
             "application or run 'ollama serve'. "
             f"Original error: {exc}"
         ) from exc
+
+#Added to fix slow response issue
+def generate_chat_response_stream(
+    history: list[dict[str, str]],
+    system_prompt: str = DEFAULT_SYSTEM_PROMPT,
+):
+    """Stream responses from Ollama instead of waiting for completion."""
+
+    messages = [
+        {
+            "role": "system",
+            "content": system_prompt,
+        }
+    ]
+
+    # Keep only the most recent 12 messages.
+    messages.extend(history[-12:])
+
+    try:
+        response = ollama.chat(
+            model=CHAT_MODEL,
+            messages=messages,
+            stream=True,
+            options={
+                "temperature": 0.3,
+                "num_predict": 512,
+                "num_ctx": 4096,
+            },
+        )
+
+        for chunk in response:
+            content = _read_message_content(chunk)
+            if content:
+                yield content
+
+    except Exception as exc:
+        raise RuntimeError(
+            f"Ollama streaming failed: {exc}"
+        ) from exc

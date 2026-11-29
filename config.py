@@ -3,11 +3,11 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-load_dotenv()  
+load_dotenv()
 
 CHAT_MODEL = os.getenv(
-    "OLLAMA_CHAT_MODEL", 
-    "llama3.3",
+    "OLLAMA_CHAT_MODEL",
+    "llama3.2:3b",
 )
 
 EMBEDDING_MODEL = os.getenv(
@@ -16,17 +16,11 @@ EMBEDDING_MODEL = os.getenv(
 )
 
 CHROMA_PATH = Path(
-    os.getenv(
-        "CHROMA_PATH",
-        "data/chroma"
-    )
+    os.getenv("CHROMA_PATH", "data/chroma")
 )
 
 RAG_TOP_K = int(
-    os.getenv(
-        "RAG_TOP_K",
-        "4"
-    )
+    os.getenv("RAG_TOP_K", "4")
 )
 
 CHROMA_PATH.mkdir(

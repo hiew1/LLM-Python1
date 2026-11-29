@@ -94,19 +94,31 @@ with chat_tab:
         chat_submitted = st.form_submit_button("Send")
 
     if chat_submitted and user_message.strip():
+
         st.session_state.chat_messages.append(
-            {"role": "user", "content": user_message.strip()}
+            {
+                "role": "user",
+                "content": user_message.strip(),
+            }
         )
 
         try:
-            with st.spinner("Generating a response..."):
-                answer = generate_chat_response(
-                    st.session_state.chat_messages
+            with st.chat_message("assistant"):
+
+                #response = st.write_stream(
+                response = st.write(
+                    generate_chat_response(
+                        st.session_state.chat_messages
+                    )
                 )
+
             st.session_state.chat_messages.append(
-                {"role": "assistant", "content": answer}
+                {
+                    "role": "assistant",
+                    "content": response,
+                }
             )
-            st.rerun()
+
         except RuntimeError as exc:
             st.error(str(exc))
 
